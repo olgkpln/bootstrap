@@ -18,6 +18,8 @@ brew "ccat"
 brew "coreutils"
 brew "findutils"
 brew "moreutils"
+brew "fzf"        # interactive picker; kubectx/kubens use it for arrow-key selection
+brew "kubectx"    # kubectx + kubens
 brew "gnu-sed"
 brew "gnu-tar"
 brew "gnu-which"

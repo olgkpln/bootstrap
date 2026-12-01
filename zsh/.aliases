@@ -111,6 +111,8 @@ alias ips="ifconfig -a | grep -o 'inet6\? \(addr:\)\?\s\?\(\(\([0-9]\+\.\)\{3\}[
 
 # k8s
 alias ktx="kubectx"
+alias kns="kubens"
+alias kubenv="kubens"   # muscle memory: the real tool is kubens
 
 ###
 # coreutils
