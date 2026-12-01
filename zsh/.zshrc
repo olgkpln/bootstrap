@@ -28,5 +28,9 @@ source "$(brew --prefix)/share/powerlevel10k/powerlevel10k.zsh-theme"
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
+# kubectl aliases (kgpo, kdpo, klof...) from github.com/ahmetb/kubectl-aliases
+[ -f "$HOME/.kubectl_aliases" ] && source "$HOME/.kubectl_aliases"
+
 # aliases last, so they win over the plugin ones
 source "$HOME/.aliases"
+eval "$(rbenv init - zsh)"
