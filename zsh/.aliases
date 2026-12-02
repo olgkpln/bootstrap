@@ -135,9 +135,10 @@ alias paste="gpaste"
 alias join="gjoin"
 
 # basic ops
-alias cp="gcp -v"
-alias mv="gmv -v"
-alias rm="grm -v"
+# `command` skips alias lookup, so a stray alias (e.g. oh-my-zsh git plugin's gcp/grm) can't hijack these.
+alias cp="command gcp -v"
+alias mv="command gmv -v"
+alias rm="command grm -v"
 alias shred="gshred"
 
 # special filetypes
@@ -180,20 +181,21 @@ alias locate="glocate"
 alias updatedb="gupdatedb"
 alias xargs="gxargs"
 
-# binutils
-alias addr2line="gaddr2line"
-alias ar="gar"
-alias c++filt="gc++filt"
-alias dlltool="gdlltool"
-alias nlmconv="gnlmconv"
-alias nm="gnm"
-alias objcopy="gobjcopy"
-alias objdump="gobjdump"
-alias ranlib="granlib"
-alias readelf="greadelf"
-alias size="gsize"
-alias strings="gstrings" # lol
-alias strip="gstrip"
+# binutils: disabled. Homebrew binutils is keg-only (no g* names on PATH), and Apple's
+# nm/strip/ar/objdump are the right tools for Mach-O binaries anyway.
+# alias addr2line="gaddr2line"
+# alias ar="gar"
+# alias c++filt="gc++filt"
+# alias dlltool="gdlltool"
+# alias nlmconv="gnlmconv"
+# alias nm="gnm"
+# alias objcopy="gobjcopy"
+# alias objdump="gobjdump"
+# alias ranlib="granlib"
+# alias readelf="greadelf"
+# alias size="gsize"
+# alias strings="gstrings" # lol
+# alias strip="gstrip"
 
 # tar
 alias tar="gtar"

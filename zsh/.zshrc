@@ -20,7 +20,6 @@ source "$HOME/.exports"
 # plugins (antigen is vendored and stowed as ~/antigen.zsh)
 source "$HOME/antigen.zsh"
 antigen use oh-my-zsh
-antigen bundle git
 antigen apply
 
 # prompt

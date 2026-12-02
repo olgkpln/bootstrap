@@ -22,6 +22,8 @@ brew "fzf"        # interactive picker; kubectx/kubens use it for arrow-key sele
 brew "kubectx"    # kubectx + kubens
 brew "gnu-sed"
 brew "gnu-tar"
+brew "grep"       # ggrep, used by the grep alias
+brew "gawk"       # used by the awk alias
 brew "gnu-which"
 brew "git-crypt"
 
