@@ -31,7 +31,9 @@
       },
       {
         "id": "7",
-        "type": "extra-usage-daily-budget",
+        "type": "custom-command",
+        "commandPath": "/Users/olegkaplun/.config/ccstatusline/today-cost.sh",
+        "timeout": 3000,
         "color": "yellow"
       }
     ],
@@ -44,7 +46,7 @@
   "globalBold": false,
   "gitCacheTtlSeconds": 5,
   "terminalWidthCacheTtlSeconds": 5,
-  "customCommandCacheTtlSeconds": 0,
+  "customCommandCacheTtlSeconds": 30,
   "minimalistMode": false,
   "powerline": {
     "enabled": false,

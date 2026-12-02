@@ -73,3 +73,7 @@ Brewfile.lock.json
 
 # GitHub CLI config holds an auth token (hosts.yml)
 nvim/.config/gh/
+
+# App runtime state, not config
+nvim/.config/cagent/
+nvim/.config/raycast/
