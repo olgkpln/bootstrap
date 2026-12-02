@@ -99,6 +99,29 @@ install_brew_packages() {
     run brew cleanup
 }
 
+# Global npm CLIs (node comes from the Brewfile). ccstatusline + ccusage drive the Claude Code status line.
+NPM_GLOBALS=(ccstatusline ccusage)
+install_npm_globals() {
+    command -v npm &>/dev/null || { echo "npm not installed"; return 1; }
+    run npm install -g "${NPM_GLOBALS[@]}"
+}
+
+# Point Claude Code's status line at ccstatusline (its config is stowed into ~/.config/ccstatusline).
+# Only adds the setting when missing; an existing statusLine is left alone.
+configure_claude_statusline() {
+    local file="$HOME/.claude/settings.json"
+    if [[ -f "$file" ]] && jq -e '.statusLine' "$file" &>/dev/null; then
+        echo "statusLine already set in $file, keeping it"
+        return 0
+    fi
+    (( DRY_RUN )) && { echo "+ set statusLine in $file"; return 0; }
+    mkdir -p "$HOME/.claude"
+    [[ -f "$file" ]] || echo '{}' > "$file"
+    local tmp; tmp="$(mktemp)"
+    jq '.statusLine = {"type": "command", "command": "ccstatusline", "padding": 0}' "$file" > "$tmp" \
+        && /bin/mv "$tmp" "$file"
+}
+
 # Symlink dotfiles with stow. Pre-existing real files that would conflict are moved aside, never deleted.
 stow_dotfiles() {
     local pkgs=(git vim nvim zsh) backup
@@ -184,7 +207,7 @@ print_checklist() {
   [ ] Raycast: Settings > Advanced > Import, using your exported .rayconfig (extensions in raycast/extensions.md)
   [ ] Claude, Docker, JetBrains, VS Code, Warp: sign in on first launch
   [ ] Keyboard: add the Hebrew input source (System Settings > Keyboard > Input Sources)
-  [ ] Terminal: set the font to "MesloLGS NF" (Warp/iTerm/Terminal), then run 'p10k configure' if you want to restyle the prompt
+  [ ] Terminal: set the font to "MesloLGS NF" (Warp/iTerm/Terminal), the prompt is already configured in zsh/.p10k.zsh (re-running 'p10k configure' overwrites its hand edits)
   [ ] Work apps: add them to the Brewfile and re-run ./bootstrap.sh
 EOF
 }
@@ -203,7 +226,9 @@ step "Installing Xcode CLI tools"      install_xcode
 (( WITH_ROSETTA )) && step "Installing Rosetta 2" install_rosetta
 step "Installing Homebrew"             install_brew
 step "Installing Homebrew packages"    install_brew_packages
+step "Installing npm global CLIs"      install_npm_globals
 step "Linking dotfiles (stow)"         stow_dotfiles
+step "Claude Code status line"         configure_claude_statusline
 step "Setting default shell"           set_default_shell
 step "Installing vim plugins"          install_vim_plug
 if (( ! SKIP_ACCOUNTS )); then
