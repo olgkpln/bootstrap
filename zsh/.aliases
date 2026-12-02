@@ -88,7 +88,7 @@ alias gsd="git stash drop"
 alias gbi="git browse -- issues"
 
 # pull-request
-alias gpr="git pull-request"
+alias gpr="gh pr create"
 
 # better navigation
 alias ..="cd .."
